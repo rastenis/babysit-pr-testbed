@@ -1,0 +1,18 @@
+name: ci
+on: [pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unit tests
+        run: |
+          if [ -f CI_FAIL ]; then echo "simulated unit failure"; exit 1; fi
+          echo "unit ok"
+  license:
+    runs-on: ubuntu-latest
+    steps:
+      - name: license gate
+        run: |
+          echo "simulated always-failing license gate (the excused check)"
+          exit 1
